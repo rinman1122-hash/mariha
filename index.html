@@ -9,13 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&family=Yomogi&family=Zen+Kurenaido&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #f7f4ec;       /* アイボリー基調の背景 */
-      --bg-card: #fbf9f3;       /* 少し明るい生成りカード */
-      --accent: #6b6257;        /* 落ち着いた墨・ブラウン系モノクロ */
+      --bg-main: #f7f4ec;
+      --bg-card: #fbf9f3;
+      --accent: #6b6257;
       --accent-hover: #524a41;
-      --text-main: #4a433b;     /* 強すぎない墨色 */
-      --text-sub: #7b7267;      /*  mutedな補助文字 */
-      --border: #e3ddd0;        /* 淡い紙の境界線 */
+      --text-main: #2f2923;
+      --text-sub: #4d453d;
+      --border: #e3ddd0;
     }
 
     * {
@@ -28,7 +28,8 @@
       font-family: "Zen Kurenaido", "Yomogi", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
-      line-height: 1.95;
+      font-size: 17px;
+      line-height: 2.0;
       letter-spacing: 0.03em;
     }
 
@@ -37,7 +38,6 @@
       color: inherit;
     }
 
-    /* 蓮の花モチーフ（SVG） */
     .lotus-mark {
       display: block;
       margin: 0 auto 10px;
@@ -45,91 +45,75 @@
       opacity: 0.72;
     }
 
-   /* ヘッダー */
-header {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  justify-content: space-between; /* 左にブランド、右にナビ */
-  gap: 16px;
-  padding: 12px 24px;
-  background-color: #f8f5f0;
-  font-size: 30px; /*タイトルヘッダーサイズを30pxに指定*/
-}
+    /* ヘッダー */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 24px;
+      background-color: #f8f5f0;
+      font-size: 30px;
+    }
 
-header nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end; /* 念のため右詰め */
-  gap: 8px;
-  margin-left: auto; /* nav単体でも右寄せ */
-}
+    header .wrap.nav {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-header nav a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 14px;
-  border: 1px solid #6b5e53;
-  border-radius: 999px;
-  background-color: #ffffff;
-  color: #4a4038;
-  text-decoration: none;
-  font-size: 14px;
-  line-height: 1;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-header nav a:hover {
-  background-color: #6b5e53;
-  color: #ffffff;
-}
-
-/* 「LINEで予約」だけ目立つボタンにする場合（任意） */
-header nav a[href*="line"],
-header nav a:last-child {
-  background-color: #5b4f46;
-  color: #ffffff;
-  border-color: #5b4f46;
-}
-
-[id] {
-  scroll-margin-top: 88px; /* ヘッダーの高さ + 少しの余白 */
-}
-header a {
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 14px 16px;
-  }
-}
-
-    .logo {
+    .brand {
       font-family: "Shippori Mincho", "Zen Kurenaido", serif;
       font-size: 1.25rem;
       font-weight: 500;
       letter-spacing: 0.14em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .btn-line-sm {
-      background-color: var(--accent);
-      color: var(--bg-card);
-      font-family: "Zen Kurenaido", sans-serif;
-      font-size: 0.85rem;
-      padding: 8px 18px;
+    header nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    header nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border: 1px solid #6b5e53;
       border-radius: 999px;
-      transition: background 0.2s;
+      background-color: #ffffff;
+      color: #4a4038;
+      font-size: 14px;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn-line-sm:hover {
-      background-color: var(--accent-hover);
+    header nav a:hover {
+      background-color: #6b5e53;
+      color: #ffffff;
+    }
+
+    header nav a[href*="line"],
+    header nav a:last-child {
+      background-color: #5b4f46;
+      color: #ffffff;
+      border-color: #5b4f46;
+    }
+
+    [id] {
+      scroll-margin-top: 88px;
     }
 
     /* 共通コンテナ・ボタン */
@@ -173,6 +157,14 @@ header a {
       letter-spacing: 0.1em;
     }
 
+    .section-lead {
+      max-width: 540px;
+      margin: 0 auto 28px;
+      text-align: center;
+      font-size: 0.96rem;
+      color: var(--text-sub);
+    }
+
     /* ヒーローセクション */
     .hero {
       padding: 16px 20px 56px;
@@ -185,7 +177,7 @@ header a {
       max-width: 560px;
       margin: 0 auto 32px;
       overflow: hidden;
-      border-radius: 80px 80px 80px 80px; /*画像の枠を指定*/
+      border-radius: 80px;
       border: 1px solid var(--border);
       background-color: #ece6d8;
     }
@@ -195,7 +187,7 @@ header a {
       height: auto;
       display: block;
       object-fit: cover;
-      filter: sepia(14%) contrast(96%); /* アイボリー調になじませる微調整 */
+      filter: sepia(14%) contrast(96%);
     }
 
     .hero-sub {
@@ -215,7 +207,7 @@ header a {
     }
 
     .hero p {
-      font-size: 0.95rem;
+      font-size: 1rem;
       color: var(--text-sub);
       margin-bottom: 28px;
     }
@@ -230,7 +222,7 @@ header a {
     .card {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px 16px 24px 18px; /* 手書き風のわずかな揺らぎ */
+      border-radius: 22px 16px 24px 18px;
       padding: 24px;
     }
 
@@ -242,24 +234,34 @@ header a {
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: var(--text-sub);
       margin-bottom: 12px;
     }
 
     .price-list {
-      font-size: 0.98rem;
+      font-size: 1.08rem;
       font-weight: 600;
       color: var(--text-main);
     }
 
     .note {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       color: var(--text-sub);
       margin-top: 8px;
     }
 
-    /* ご案内（アクセス・営業時間） */
+    /* 「癒処まりはについて」 */
+    .about-text {
+      max-width: 540px;
+      margin: 0 auto;
+      text-align: left;
+      font-size: 1.04rem;
+      line-height: 2.15;
+      color: var(--text-sub);
+    }
+
+    /* ご案内 */
     .info-box {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -275,11 +277,19 @@ header a {
     }
 
     .info-box p {
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: var(--text-sub);
     }
 
-    /* FAQ（開閉式アコーディオン） */
+    .info-box iframe {
+      width: 100%;
+      max-width: 600px;
+      height: 320px;
+      margin-top: 8px;
+      border-radius: 12px;
+    }
+
+    /* FAQ */
     .faq-item {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
@@ -309,12 +319,12 @@ header a {
 
     .faq-item p {
       margin-top: 12px;
-      font-size: 0.92rem;
+      font-size: 1rem;
       color: var(--text-sub);
       line-height: 1.85;
     }
 
-    /* 固定下部ボタン（スマホ用） */
+    /* お問い合わせ */
     .cta-section {
       text-align: center;
       padding: 40px 20px 84px;
@@ -328,205 +338,108 @@ header a {
       border-top: 1px solid var(--border);
     }
 
-    .fixed-cta {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 32px);
-      max-width: 480px;
-      z-index: 100;
+    /* スマホ向け調整 */
+    @media (max-width: 600px) {
+      body {
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      header {
+        padding: 12px 14px;
+        font-size: 22px;
+      }
+
+      header .wrap.nav {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-left: 0;
+        gap: 6px;
+      }
+
+      header nav a {
+        font-size: 13px;
+        padding: 7px 12px;
+      }
+
+      .container {
+        padding: 32px 16px;
+      }
+
+      .lotus-mark {
+        width: 40px;
+        height: 20px;
+        margin-bottom: 6px;
+      }
+
+      .section-label {
+        margin-bottom: 4px;
+      }
+
+      .section-title {
+        font-size: 1.32rem;
+        margin-bottom: 18px;
+      }
+
+      .section-lead {
+        text-align: left;
+        margin-bottom: 20px;
+      }
+
+      .hero {
+        padding: 12px 16px 40px;
+      }
+
+      .hero h1 {
+        font-size: 1.65rem;
+        line-height: 1.55;
+      }
+
+      .menu-grid {
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .card {
+        padding: 20px 18px;
+        border-radius: 18px 14px 20px 16px;
+      }
+
+      .card h3 {
+        font-size: 1.12rem;
+        margin-bottom: 6px;
+      }
+
+      .card p {
+        margin-bottom: 10px;
+        line-height: 1.8;
+      }
+
+      .price-list {
+        font-size: 1rem;
+        line-height: 1.65;
+      }
+
+      .info-box {
+        padding: 20px 18px;
+        margin-bottom: 16px;
+      }
+
+      .info-box iframe {
+        height: 280px;
+      }
     }
-
-    .fixed-cta .btn-line {
-      width: 100%;
-      box-shadow: 0 6px 18px rgba(74, 67, 59, 0.14);
-    }
- /* 全体の視認性アップ（PC・スマホ共通） */
-:root {
-  --text-main: #332e28;  /* 墨色を少し濃くしてクッキリさせる */
-  --text-sub: #544c43;   /* 薄い補助文字も読みやすい濃さに */
-}
-
-body {
-  font-size: 16px;
-  line-height: 1.85;
-}
-
-/* スマホ向け調整（画面幅600px以下） */
-@media (max-width: 600px) {
-  body {
-    font-size: 16px; /* iOSでズームされず読みやすい基準サイズ */
-    line-height: 1.9;
-  }
-
-  /* ヘッダーの横はみ出し防止：折り返して見やすく並べる */
-  header {
-    padding: 12px 14px;
-    font-size: 22px;
-  }
-
-  header .wrap.nav {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-
-  header nav {
-    width: 100%;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-left: 0;
-    gap: 6px;
-  }
-
-  header nav a {
-    font-size: 13px;
-    padding: 7px 12px;
-  }
-
-  /* 余白とカード内を少しスッキリさせる */
-  .container {
-    padding: 36px 16px;
-  }
-
-  .hero {
-    padding: 12px 16px 40px;
-  }
-
-  .hero h1 {
-    font-size: 1.55rem;
-    line-height: 1.55;
-  }
-
-  .hero p,
-  .card p,
-  .info-box p,
-  .faq-item p {
-    font-size: 15px;
-    color: var(--text-sub);
-  }
-
-  .price-list {
-    font-size: 16px;
-  }
-
-  .note {
-    font-size: 13.5px;
-  }
-
-  /* Googleマップが画面からはみ出して文字が縮小されるのを防ぐ */
-  .info-box iframe {
-    width: 100%;
-    height: 300px;
-  }
-} 
-/* スマホでの読みやすさ改善 */
-@media (max-width: 600px) {
-  body {
-    font-size: 16px;
-    line-height: 1.9;
-    font-family: "Hiragino Sans", "Yu Gothic", "Zen Kurenaido", sans-serif;
-  }
-
-  header {
-    flex-wrap: wrap;
-    padding: 10px 12px;
-    gap: 8px;
-  }
-
-  header nav {
-    width: 100%;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-left: 0;
-  }
-
-  header nav a {
-    font-size: 13px;
-    padding: 7px 11px;
-  }
-
-  .hero h1 {
-    font-size: 1.55rem;
-  }
-
-  .card p,
-  .info-box p,
-  .faq-item p,
-  .note {
-    font-size: 0.95rem;
-    color: #574f46;
-  }
-
-  iframe {
-    width: 100% !important;
-    max-width: 100%;
-    height: 280px;
-  }
-} 
-/* 文字サイズ・濃さ・読みやすさの調整 */
-:root {
-  --text-main: #2f2923;   /* 濃い墨色（コントラスト改善） */
-  --text-sub: #4d453d;    /* 読みやすい濃い茶墨色 */
-}
-
-body {
-  font-size: 17px;
-  line-height: 2.0;
-}
-
-.hero p,
-.card p,
-.info-box p,
-.faq-item p,
-.note {
-  font-size: 1rem;
-  color: var(--text-sub);
-}
-
-.price-list {
-  font-size: 1.08rem;
-}
-
-/* 「癒処まりはについて」は左揃えで読みやすく */
-.about-text {
-  max-width: 540px;
-  margin: 0 auto;
-  text-align: left;
-  font-size: 1.04rem;
-  line-height: 2.15;
-  color: var(--text-sub);
-}
-
-/* スマホ表示での微調整 */
-@media (max-width: 600px) {
-  body {
-    font-size: 18px;
-  }
-
-  .hero h1 {
-    font-size: 1.7rem;
-  }
-
-  header nav a {
-    font-size: 14px;
-    padding: 8px 12px;
-  }
-
-  iframe {
-    width: 100% !important;
-    max-width: 100%;
-    height: 280px;
-  }
-} 
   </style>
 </head>
 <body id="top">
-<header>
+  <header>
     <div class="wrap nav">
       <a class="brand" href="#top">癒処まりは</a>
       <nav class="navlinks" aria-label="メインメニュー">
@@ -538,7 +451,7 @@ body {
       </nav>
     </div>
   </header>
- 
+
   <!-- ヒーロー -->
   <section class="hero">
     <svg class="lotus-mark" width="56" height="28" viewBox="0 0 80 40" fill="none" aria-hidden="true">
@@ -548,13 +461,12 @@ body {
       <path d="M10 35C28 37 52 37 70 35" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
     </svg>
     <div class="hero-image-wrap">
-  <img src="./hero.jpg" alt="癒処まりは イメージ写真">
-</div>
+      <img src="./hero.jpg" alt="癒処まりは イメージ写真">
+    </div>
     <p class="hero-sub">RELAXATION &amp; BODY CARE</p>
     <h1>心と身体に、<br>ほっとするひとときを。</h1>
     <p>
-      JR京葉線「潮見駅」徒歩5分のリラクゼーションサロン「癒処まりは」です。
-<br>
+      JR京葉線「潮見駅」徒歩5分のリラクゼーションサロン「癒処まりは」です。<br>
       毎日お疲れ様です。元気な店主「まり」が癒します。
     </p>
     <a href="https://lin.ee/SD51trX0" class="btn-line">公式LINEから予約・お問い合わせ</a>
@@ -569,8 +481,9 @@ body {
     </svg>
     <p class="section-label">MENU</p>
     <h2 class="section-title">メニュー・料金</h2>
-    <p style="text-align:center; font-size:0.92rem; margin-bottom:28px; color:var(--text-sub);">
-      お着替え：上下で200円（税込）。<br>水溶性のオイルが付いても差し支えないものを、ご持参いただけますと幸いです。    </p>
+    <p class="section-lead">
+      お着替え：上下で200円（税込）。<br>水溶性のオイルが付いても差し支えないものを、ご持参いただけますと幸いです。
+    </p>
 
     <div class="menu-grid">
       <div class="card">
@@ -598,7 +511,6 @@ body {
         <ul style="list-style:none; font-size:0.92rem; line-height:2.05;">
           <li><strong>揉みほぐし</strong>：10分 1,000円（税込） <span style="color:var(--text-sub);">（基本コースにプラス）</span></li>
           <li><strong>オイル・おすすめセット</strong>：10分 1,500円（税込） <span style="color:var(--text-sub);">（気になる部位を追加）</span></li>
-          
         </ul>
         <p class="note">※ご不明な点は公式LINEよりお問い合わせください。</p>
       </div>
@@ -607,16 +519,11 @@ body {
 
   <!-- 「癒処まりは」について -->
   <section class="container" id="about">
-      <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
+    <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
       <path d="M40 8C34 18 33 27 40 35C47 27 46 18 40 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M37 34C26 30 18 22 14 14C24 15 32 21 37 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M43 34C54 30 62 22 66 14C56 15 48 21 43 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
-    <p class="section-label">ABOUT</p>
-    <h2 class="section-title">癒処まりはについて</h2>
-   <!-- 「癒処まりは」について -->
-  <section class="container" id="about">
-    ...
     <p class="section-label">ABOUT</p>
     <h2 class="section-title">癒処まりはについて</h2>
     <p class="about-text">
@@ -629,7 +536,7 @@ body {
 
   <!-- ご案内 -->
   <section class="container" id="info">
-      <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
+    <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
       <path d="M40 8C34 18 33 27 40 35C47 27 46 18 40 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M37 34C26 30 18 22 14 14C24 15 32 21 37 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M43 34C54 30 62 22 66 14C56 15 48 21 43 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -641,33 +548,35 @@ body {
       <h3>アクセス</h3>
       <p>
         JR京葉線「潮見駅」徒歩5分<br>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.802717933612!2d139.81157627623065!3d35.65723193129092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018884d2959bd97%3A0x5f3253520b9891c!2z44CSMTM1LTAwNTIg5p2x5Lqs6YO95rGf5p2x5Yy65r2u6KaL77yR5LiB55uu77yR77yV4oiS77yV!5e0!3m2!1sja!2sjp!4v1798719508929!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><br>   </p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.802717933612!2d139.81157627623065!3d35.65723193129092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018884d2959bd97%3A0x5f3253520b9891c!2z44CSMTM1LTAwNTIg5p2x5Lqs6YO95rGf5p2x5Yy65r2u6KaL77yR5LiB55uu77yR77yV4oiS77yV!5e0!3m2!1sja!2sjp!4v1798719508929!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </p>
     </div>
 
     <div class="info-box">
       <h3>営業時間・ご予約</h3>
       <p>
         定休日：不定休<br>
-        国家資格を取るため、専門学校に通っています。<br>ご不便をおかけしますが、公式LINEよりお問い合わせください。      </p>
+        国家資格を取るため、専門学校に通っています。<br>ご不便をおかけしますが、公式LINEよりお問い合わせください。
+      </p>
     </div>
   </section>
 
   <!-- よくある質問 -->
   <section class="container" id="faq">
-      <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
+    <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
       <path d="M40 8C34 18 33 27 40 35C47 27 46 18 40 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M37 34C26 30 18 22 14 14C24 15 32 21 37 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M43 34C54 30 62 22 66 14C56 15 48 21 43 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
     </svg>
     <p class="section-label">FAQ</p>
     <h2 class="section-title">よくある質問</h2>
-    <p style="text-align:center; font-size:0.92rem; margin-bottom:24px; color:var(--text-sub);">
+    <p class="section-lead">
       ご来店前の気になるポイントをまとめました。
     </p>
 
     <details class="faq-item">
       <summary>どのような服装で行けばよいですか？</summary>
-      <p>当店に準備してあるお着替えは、上下で200円（税込）かかってしまいます。揉みほぐしはお洋服のままでＯＫ。締め付けの少ないリラックスできる服装がおすすめです。オイルメニューは、水溶性のオイルが付いても差し支えないものを、ご持参いただけますと幸いです。  </p>
+      <p>当店に準備してあるお着替えは、上下で200円（税込）かかってしまいます。揉みほぐしはお洋服のままでＯＫ。締め付けの少ないリラックスできる服装がおすすめです。オイルメニューは、水溶性のオイルが付いても差し支えないものを、ご持参いただけますと幸いです。</p>
     </details>
 
     <details class="faq-item">
@@ -685,21 +594,20 @@ body {
       <p>ありません。ただ、他のお客様のご予約もありますので、無断キャンセルはお控えください。</p>
     </details>
 
- <details class="faq-item">
+    <details class="faq-item">
       <summary>当日店頭でのコース変更はできますか？</summary>
       <p>予約状況によっては対応可能です。ご希望の際はご来店時にお声がけください。</p>
     </details>
 
- <details class="faq-item">
+    <details class="faq-item">
       <summary>回数券の勧誘はありますか？</summary>
       <p>いいえ、ありません。</p>
     </details>
-
   </section>
 
   <!-- お問い合わせ -->
   <section class="cta-section">
-      <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
+    <svg class="lotus-mark" width="44" height="22" viewBox="0 0 80 40" fill="none" aria-hidden="true">
       <path d="M40 8C34 18 33 27 40 35C47 27 46 18 40 8Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M37 34C26 30 18 22 14 14C24 15 32 21 37 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
       <path d="M43 34C54 30 62 22 66 14C56 15 48 21 43 34Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -710,16 +618,12 @@ body {
   </section>
 
   <footer>
-   <div>© 癒処まりは｜Relaxation &amp; Body Care</div>
-    <!-- 無料アクセスカウンター -->
+    <div>© 癒処まりは｜Relaxation &amp; Body Care</div>
     <div style="margin-top: 10px;">
       <a href="https://hits.sh/rinman1122-hash.github.io/mariha/" target="_blank" rel="noopener noreferrer">
         <img alt="訪問者数" src="https://hits.sh/rinman1122-hash.github.io/mariha.svg?view=today-total&style=flat-square&label=%E3%81%94%E6%9D%A5%E8%A8%AA&color=6b6257&labelColor=e3ddd0" style="vertical-align: middle; opacity: 0.85;">
       </a>
     </div>
   </footer>
-
- 
-
 </body>
 </html>
