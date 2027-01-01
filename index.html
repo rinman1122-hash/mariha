@@ -468,6 +468,61 @@ body {
     height: 280px;
   }
 } 
+/* 文字サイズ・濃さ・読みやすさの調整 */
+:root {
+  --text-main: #2f2923;   /* 濃い墨色（コントラスト改善） */
+  --text-sub: #4d453d;    /* 読みやすい濃い茶墨色 */
+}
+
+body {
+  font-size: 17px;
+  line-height: 2.0;
+}
+
+.hero p,
+.card p,
+.info-box p,
+.faq-item p,
+.note {
+  font-size: 1rem;
+  color: var(--text-sub);
+}
+
+.price-list {
+  font-size: 1.08rem;
+}
+
+/* 「癒処まりはについて」は左揃えで読みやすく */
+.about-text {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 1.04rem;
+  line-height: 2.15;
+  color: var(--text-sub);
+}
+
+/* スマホ表示での微調整 */
+@media (max-width: 600px) {
+  body {
+    font-size: 18px;
+  }
+
+  .hero h1 {
+    font-size: 1.7rem;
+  }
+
+  header nav a {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  iframe {
+    width: 100% !important;
+    max-width: 100%;
+    height: 280px;
+  }
+} 
   </style>
 </head>
 <body id="top">
@@ -559,11 +614,17 @@ body {
     </svg>
     <p class="section-label">ABOUT</p>
     <h2 class="section-title">癒処まりはについて</h2>
-    <p style="text-align:center; font-size:0.98rem; line-height:2.15; color:var(--text-sub);">
+   <!-- 「癒処まりは」について -->
+  <section class="container" id="about">
+    ...
+    <p class="section-label">ABOUT</p>
+    <h2 class="section-title">癒処まりはについて</h2>
+    <p class="about-text">
       忙しい毎日。でも、少し立ち止まって自分をいたわる時間を。<br>
       「癒処まりは」では、お一人おひとりのご希望を伺いながら、<br>
       心地よい力加減で丁寧なボディケアを心がけています。<br>
-      まりは？まりは？…と、どうぞお気軽にお越しください。    </p>
+      まりは？まりは？…と、どうぞお気軽にお越しください。
+    </p>
   </section>
 
   <!-- ご案内 -->
