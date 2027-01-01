@@ -342,6 +342,87 @@ header a {
       width: 100%;
       box-shadow: 0 6px 18px rgba(74, 67, 59, 0.14);
     }
+ /* 全体の視認性アップ（PC・スマホ共通） */
+:root {
+  --text-main: #332e28;  /* 墨色を少し濃くしてクッキリさせる */
+  --text-sub: #544c43;   /* 薄い補助文字も読みやすい濃さに */
+}
+
+body {
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* スマホ向け調整（画面幅600px以下） */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px; /* iOSでズームされず読みやすい基準サイズ */
+    line-height: 1.9;
+  }
+
+  /* ヘッダーの横はみ出し防止：折り返して見やすく並べる */
+  header {
+    padding: 12px 14px;
+    font-size: 22px;
+  }
+
+  header .wrap.nav {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  header nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-left: 0;
+    gap: 6px;
+  }
+
+  header nav a {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+
+  /* 余白とカード内を少しスッキリさせる */
+  .container {
+    padding: 36px 16px;
+  }
+
+  .hero {
+    padding: 12px 16px 40px;
+  }
+
+  .hero h1 {
+    font-size: 1.55rem;
+    line-height: 1.55;
+  }
+
+  .hero p,
+  .card p,
+  .info-box p,
+  .faq-item p {
+    font-size: 15px;
+    color: var(--text-sub);
+  }
+
+  .price-list {
+    font-size: 16px;
+  }
+
+  .note {
+    font-size: 13.5px;
+  }
+
+  /* Googleマップが画面からはみ出して文字が縮小されるのを防ぐ */
+  .info-box iframe {
+    width: 100%;
+    height: 300px;
+  }
+} 
   </style>
 </head>
 <body id="top">
