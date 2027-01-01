@@ -423,6 +423,51 @@ body {
     height: 300px;
   }
 } 
+/* スマホでの読みやすさ改善 */
+@media (max-width: 600px) {
+  body {
+    font-size: 16px;
+    line-height: 1.9;
+    font-family: "Hiragino Sans", "Yu Gothic", "Zen Kurenaido", sans-serif;
+  }
+
+  header {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px;
+  }
+
+  header nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-left: 0;
+  }
+
+  header nav a {
+    font-size: 13px;
+    padding: 7px 11px;
+  }
+
+  .hero h1 {
+    font-size: 1.55rem;
+  }
+
+  .card p,
+  .info-box p,
+  .faq-item p,
+  .note {
+    font-size: 0.95rem;
+    color: #574f46;
+  }
+
+  iframe {
+    width: 100% !important;
+    max-width: 100%;
+    height: 280px;
+  }
+} 
   </style>
 </head>
 <body id="top">
